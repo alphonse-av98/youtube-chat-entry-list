@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Chat Entry List",
+  "version": "1.0.0",
+  "description": "YouTube Liveのチャットから参加希望者を自動抽出するツール",
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {},
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "css": ["styles.css"],
+      "js": ["content.js"],
+      "all_frames": true
+    }
+  ]
+}
