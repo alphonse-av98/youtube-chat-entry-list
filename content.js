@@ -67,7 +67,7 @@ let state = {
   
   // チャット監視はURL判定または要素判定で行う
   // YouTubeのチャットは通常 /live_chat を含むURLのiframe内にある
-  if (location.href.includes("live_chat") || document.querySelector(CONFIG.domSelectors.chatContainer)) {
+  if (location.href.includes("live_chat") || location.hostname === "studio.youtube.com" || document.querySelector(CONFIG.domSelectors.chatContainer)) {
     initChatObserver();
   }
 })();
